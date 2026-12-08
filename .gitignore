@@ -1,0 +1,19 @@
+node_modules/
+.next/
+next-env.d.ts
+*.tsbuildinfo
+coverage/
+
+# Variables de entorno
+.env*
+!.env.example
+
+# Generado por Prisma (npm install lo crea)
+/src/generated/
+
+# Imágenes subidas en local
+/uploads/
+
+.DS_Store
+*.log
+.claude/
