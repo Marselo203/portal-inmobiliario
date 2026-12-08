@@ -2,7 +2,7 @@
 
 Aplicación para gestionar, revisar y publicar propiedades. Los agentes registran propiedades, un supervisor las aprueba o las devuelve, y el portal público muestra solo las aprobadas, con su precio en dólares y en bolivianos.
 
-- **Aplicación:** pendiente de despliegue
+- **Aplicación:** <https://portal-inmobiliario-production.up.railway.app>
 - **Instalación y despliegue:** [INSTALL.md](INSTALL.md)
 - **Modelo de datos:** [diagrama ER](docs/er-diagram.md)
 

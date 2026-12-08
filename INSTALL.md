@@ -65,13 +65,13 @@ Las credenciales de prueba están en el [README](README.md#usuarios-de-prueba).
 ## Despliegue en Railway
 
 1. Crea una cuenta en Railway con GitHub. Sin verificar, Railway limita la salida a internet y no se podría consultar el tipo de cambio.
-2. Crea un proyecto desde el repositorio de GitHub y agrega una base de datos PostgreSQL.
+2. Crea un proyecto desde el repositorio de GitHub y agrega una base de datos PostgreSQL. Si **Database → PostgreSQL** falla, usa **Template → PostgreSQL**, la plantilla oficial.
 3. Agrega un volumen al servicio web, montado en `/data`. Sin él, las imágenes subidas se pierden en cada despliegue.
 4. Define las variables del servicio web:
 
    | Variable | Valor |
    |---|---|
-   | `DATABASE_URL` | `${{Postgres.DATABASE_URL}}` |
+   | `DATABASE_URL` | `${{Postgres.DATABASE_URL}}`, con el nombre que tenga el servicio de la base |
    | `SESSION_SECRET` | Una clave nueva, distinta de la local |
    | `UPLOAD_DIR` | `/data/uploads` |
 
