@@ -3,7 +3,7 @@ import { cn } from "@/lib/utils";
 import { STATUS_LABELS } from "@/modules/properties/status";
 
 const styles: Record<PropertyStatus, string> = {
-  DRAFT: "bg-slate-200 text-slate-800",
+  DRAFT: "bg-stone-200 text-stone-800",
   IN_REVIEW: "bg-amber-100 text-amber-900",
   RETURNED: "bg-red-100 text-red-900",
   APPROVED: "bg-emerald-100 text-emerald-900",

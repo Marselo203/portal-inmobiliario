@@ -1,6 +1,6 @@
 "use client";
 
-import { ImageOff } from "lucide-react";
+import { House } from "lucide-react";
 import { useState } from "react";
 import { cn } from "@/lib/utils";
 
@@ -12,7 +12,7 @@ export function PropertyImage({ src, alt, className }: PropertyImageProps) {
   if (!src || src === failedSrc) {
     return (
       <div className={cn("grid place-content-center justify-items-center gap-2 bg-muted text-muted-foreground", className)}>
-        <ImageOff className="size-8" aria-hidden />
+        <House className="size-8" aria-hidden />
         <span className="text-sm">Sin imagen</span>
       </div>
     );

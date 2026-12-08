@@ -43,7 +43,7 @@ stateDiagram-v2
 | TypeScript | 5.9 | `eslint-config-next` todavía no admite la 7 |
 | Validación | Zod | El formulario y la API usan las mismas reglas |
 | Sesión | JWT de 8 horas en cookie `HttpOnly`, `SameSite=Lax` y `Secure` en producción | JavaScript no puede leerla. El rol se consulta en la base de datos en cada solicitud |
-| Estilos | Tailwind CSS y componentes propios | Pocos componentes. Los diálogos usan Radix por accesibilidad |
+| Estilos | Tailwind CSS y componentes propios | Pocos componentes. Los diálogos usan Radix por accesibilidad. Las fotos de muestra son de Unsplash |
 | Imágenes subidas | Carpeta en disco; un volumen en Railway | Funciona igual en local y en producción, sin otro servicio |
 
 ### Estructura
@@ -87,9 +87,9 @@ stateDiagram-v2
 
 ## Uso de inteligencia artificial
 
-**Herramientas:** Claude Code (modelo Claude Opus 5.5), el plugin Ponytail para mantener el código simple y la extensión Claude in Chrome para probar la interfaz.
+**Herramientas:** Claude Code (modelo Claude Opus 5.5), el plugin Ponytail para mantener el código simple, un lienzo de diseño de Claude para el aspecto del portal y la extensión Claude in Chrome para probar la interfaz.
 
-**Participación:** la IA analizó los requisitos, propuso el plan y escribió el código, las pruebas y la documentación. El postulante eligió la plataforma de despliegue, el ORM y el manejo de imágenes, y aprobó el plan antes del desarrollo.
+**Participación:** la IA analizó los requisitos, propuso el plan y escribió el código, las pruebas y la documentación. El postulante eligió la plataforma de despliegue, el ORM, el manejo de imágenes y el estilo visual, y aprobó el plan y el diseño antes de aplicarlos.
 
 **Verificación:**
 

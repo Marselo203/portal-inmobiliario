@@ -22,7 +22,7 @@ export function SupervisorActions({ propertyId }: { propertyId: string }) {
   }
 
   return (
-    <section className="rounded-lg border bg-surface p-5">
+    <section className="rounded-2xl border bg-surface p-5">
       <h2 className="text-lg font-bold">Revisión</h2>
       <form onSubmit={handleReturn} noValidate className="mt-3 grid gap-4">
         <Field

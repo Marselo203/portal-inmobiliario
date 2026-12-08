@@ -99,7 +99,7 @@ export function PropertyForm({ categories, currentRate, property }: PropertyForm
         setErrors((current) => ({ ...current, [id]: "" }));
       }}
       noValidate
-      className="grid gap-5 rounded-lg border bg-surface p-5 sm:grid-cols-2 sm:p-6"
+      className="grid gap-5 rounded-2xl border bg-surface p-5 sm:grid-cols-2 sm:p-6"
     >
       <Field name="title" label="Título" error={errors.title} className="sm:col-span-2">
         {(control) => <Input {...control} defaultValue={property?.title} maxLength={150} />}
@@ -176,7 +176,7 @@ export function PropertyForm({ categories, currentRate, property }: PropertyForm
         </Field>
       )}
       {imageMode === "keep" && property && (
-        <PropertyImage src={property.imageUrl} alt="Imagen actual" className="h-28 w-40 rounded-md" />
+        <PropertyImage src={property.imageUrl} alt="Imagen actual" className="h-28 w-40 rounded-xl" />
       )}
 
       <div className="flex flex-wrap justify-end gap-2 border-t pt-5 sm:col-span-2">

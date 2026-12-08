@@ -64,7 +64,7 @@ export default async function PanelPage({ searchParams }: PageProps<"/panel">) {
             aria-current={filter === active ? "page" : undefined}
             className={cn(
               "border-b-2 border-transparent px-3 py-2 text-sm font-semibold whitespace-nowrap text-muted-foreground hover:text-foreground",
-              filter === active && "border-brand text-foreground",
+              filter === active && "border-primary text-foreground",
             )}
           >
             {filter.label}
@@ -78,13 +78,13 @@ export default async function PanelPage({ searchParams }: PageProps<"/panel">) {
           description={isAgent ? "Registra una propiedad para comenzar." : "Aquí verás las que cambien a este estado."}
         />
       ) : (
-        <ul className="divide-y rounded-lg border bg-surface">
+        <ul className="divide-y rounded-2xl border bg-surface">
           {properties.map((property) => (
             <li key={property.id} className="relative flex gap-4 p-4 hover:bg-muted/50">
               <PropertyImage
                 src={property.imageUrl}
                 alt=""
-                className="size-20 shrink-0 rounded-md [&_span]:hidden"
+                className="size-20 shrink-0 rounded-xl [&_span]:hidden"
               />
               <div className="grid min-w-0 flex-1 content-center gap-1 sm:grid-cols-[1fr_auto] sm:gap-x-6">
                 <div className="min-w-0">

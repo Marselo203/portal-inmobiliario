@@ -1,3 +1,4 @@
+import { ArrowLeft } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { cache } from "react";
@@ -19,7 +20,8 @@ export default async function PropertyPage({ params }: Props) {
   const property = await loadProperty((await params).id);
   return (
     <div className="grid gap-4">
-      <Link href="/" className="text-sm font-semibold text-brand hover:underline">
+      <Link href="/" className="flex items-center gap-2 justify-self-start font-semibold text-primary hover:underline">
+        <ArrowLeft className="size-4" aria-hidden />
         Volver a propiedades
       </Link>
       <PropertyDetails property={property} />

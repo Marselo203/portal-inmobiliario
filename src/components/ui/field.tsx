@@ -1,14 +1,14 @@
 import { cn } from "@/lib/utils";
 
 const controlStyles =
-  "w-full rounded-md border border-input bg-surface px-3 text-base sm:text-sm aria-invalid:border-danger disabled:opacity-60";
+  "w-full rounded-xl border border-input bg-surface px-3 text-base placeholder:text-muted-foreground aria-invalid:border-danger disabled:opacity-60";
 
 export function Input({ className, ...props }: React.ComponentProps<"input">) {
-  return <input className={cn(controlStyles, "h-10", className)} {...props} />;
+  return <input className={cn(controlStyles, "h-11", className)} {...props} />;
 }
 
 export function Select({ className, ...props }: React.ComponentProps<"select">) {
-  return <select className={cn(controlStyles, "h-10", className)} {...props} />;
+  return <select className={cn(controlStyles, "h-11", className)} {...props} />;
 }
 
 export function Textarea({ className, ...props }: React.ComponentProps<"textarea">) {

@@ -1,22 +1,24 @@
 @import "tailwindcss";
 
 @theme {
-  --color-background: #f7f9fa;
+  --color-background: #fffdfb;
   --color-surface: #ffffff;
-  --color-foreground: #14283a;
-  --color-muted: #e9eff2;
-  --color-muted-foreground: #506372;
-  --color-border: #d7e0e5;
-  --color-input: #8a9ba7;
-  --color-primary: #003057;
-  --color-primary-hover: #0a4575;
-  --color-brand: #00757b;
+  --color-foreground: #3a2118;
+  --color-muted: #f8ebe1;
+  --color-muted-foreground: #6f5044;
+  --color-border: #e6cfbf;
+  --color-input: #a07b69;
+  --color-primary: #9c3b22;
+  --color-primary-hover: #7c2c18;
+  --color-adobe: #f3d9c6;
+  --color-sun: #eeb04a;
   --color-danger: #b3261e;
   --color-danger-hover: #931e17;
 }
 
 @theme inline {
   --font-sans: var(--font-app), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-title), ui-sans-serif, system-ui, sans-serif;
 }
 
 @layer base {
@@ -28,8 +30,13 @@
     /* Un texto largo sin espacios no debe ensanchar la página. */
     overflow-wrap: anywhere;
   }
+  h1,
+  h2,
+  h3 {
+    @apply font-heading;
+  }
   :focus-visible {
-    @apply outline-2 outline-offset-2 outline-brand;
+    @apply outline-2 outline-offset-2 outline-primary;
   }
   button:not(:disabled),
   select {

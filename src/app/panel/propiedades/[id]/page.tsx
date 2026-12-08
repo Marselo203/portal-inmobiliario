@@ -19,18 +19,18 @@ export default async function PanelPropertyPage({ params }: PageProps<"/panel/pr
   return (
     <div className="grid gap-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <Link href="/panel" className="text-sm font-semibold text-brand hover:underline">
+        <Link href="/panel" className="text-sm font-semibold text-primary hover:underline">
           Volver al panel
         </Link>
         {canManage(user, property) && <AgentActions propertyId={property.id} status={property.status} />}
         {property.status === "APPROVED" && (
-          <Link href={`/propiedades/${property.id}`} className="text-sm font-semibold text-brand hover:underline">
+          <Link href={`/propiedades/${property.id}`} className="text-sm font-semibold text-primary hover:underline">
             Ver en el portal
           </Link>
         )}
       </div>
       {property.status === "RETURNED" && property.reviews[0] && (
-        <div className="rounded-lg border border-red-200 bg-red-50 p-4">
+        <div className="rounded-2xl border border-red-200 bg-red-50 p-4">
           <h2 className="font-bold">Observaciones por corregir</h2>
           <p className="mt-1 whitespace-pre-line">{property.reviews[0].observations}</p>
         </div>
