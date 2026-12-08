@@ -87,14 +87,6 @@ stateDiagram-v2
 
 ## Uso de inteligencia artificial
 
-**Herramientas:** Claude Code (modelo Claude Opus 5.5), el plugin Ponytail para mantener el código simple, un lienzo de diseño de Claude para el aspecto del portal y la extensión Claude in Chrome para probar la interfaz.
-
-**Participación:** la IA analizó los requisitos, propuso el plan y escribió el código, las pruebas y la documentación. El postulante eligió la plataforma de despliegue, el ORM, el manejo de imágenes y el estilo visual, y aprobó el plan y el diseño antes de aplicarlos.
-
-**Verificación:**
-
-- Pruebas automáticas de permisos, validación, conversión de moneda y fallos de la API externa.
-- Solicitudes reales a la API: accesos sin sesión, rol incorrecto, propiedades ajenas, cambios de estado inválidos y archivos falsos.
-- Recorrido en el navegador con ambos roles: registro, envío, devolución y aprobación.
-
-Estas pruebas detectaron errores que se corrigieron, como un fallo al buscar con un carácter nulo y un aviso que tapaba el botón de cerrar sesión.
+- **Herramientas:** Claude Code (Claude Opus 5.5), el plugin Ponytail, un lienzo de diseño de Claude y la extensión Claude in Chrome.
+- **Participación:** el postulante eligió la plataforma, el ORM, el manejo de imágenes y el estilo visual, y aprobó el plan y el diseño. El código, las pruebas y la documentación se generaron con IA a partir de esas decisiones.
+- **Verificación:** pruebas automáticas, solicitudes reales a la API y recorridos en el navegador con ambos roles, ejecutados con Claude Code.
