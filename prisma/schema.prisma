@@ -1,0 +1,107 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  AGENT
+  SUPERVISOR
+
+  @@map("role")
+}
+
+enum PropertyStatus {
+  DRAFT
+  IN_REVIEW
+  RETURNED
+  APPROVED
+
+  @@map("property_status")
+}
+
+enum ReviewDecision {
+  APPROVED
+  RETURNED
+
+  @@map("review_decision")
+}
+
+model User {
+  id           String     @id @default(uuid()) @db.Uuid
+  name         String     @db.VarChar(120)
+  email        String     @unique @db.VarChar(255)
+  passwordHash String     @map("password_hash")
+  role         Role
+  createdAt    DateTime   @default(now()) @map("created_at") @db.Timestamptz
+  properties   Property[]
+  reviews      Review[]
+
+  @@map("users")
+}
+
+model Category {
+  id         String     @id @default(uuid()) @db.Uuid
+  name       String     @unique @db.VarChar(60)
+  properties Property[]
+
+  @@map("categories")
+}
+
+/// Tasas obtenidas de la API externa. El valor de una fila nunca cambia:
+/// si la API corrige la tasa de un día, se agrega otra fila.
+model ExchangeRate {
+  id            String     @id @default(uuid()) @db.Uuid
+  rate          Decimal    @db.Decimal(10, 4)
+  effectiveDate DateTime   @map("effective_date") @db.Date
+  fetchedAt     DateTime   @default(now()) @map("fetched_at") @db.Timestamptz
+  properties    Property[]
+
+  @@unique([effectiveDate, rate])
+  @@map("exchange_rates")
+}
+
+model Property {
+  id             String         @id @default(uuid()) @db.Uuid
+  title          String         @db.VarChar(150)
+  description    String
+  city           String         @db.VarChar(80)
+  zone           String         @db.VarChar(120)
+  imageUrl       String?        @map("image_url") @db.VarChar(2048)
+  priceUsd       Decimal        @map("price_usd") @db.Decimal(12, 2)
+  priceBob       Decimal        @map("price_bob") @db.Decimal(16, 2)
+  status         PropertyStatus @default(DRAFT)
+  /// Se registra al aprobar. Un CHECK en la migración exige que exista
+  /// si y solo si la propiedad está aprobada.
+  publishedAt    DateTime?      @map("published_at") @db.Timestamptz
+  createdAt      DateTime       @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt      DateTime       @updatedAt @map("updated_at") @db.Timestamptz
+  agentId        String         @map("agent_id") @db.Uuid
+  categoryId     String         @map("category_id") @db.Uuid
+  exchangeRateId String         @map("exchange_rate_id") @db.Uuid
+  agent          User           @relation(fields: [agentId], references: [id], onDelete: Restrict)
+  category       Category       @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  exchangeRate   ExchangeRate   @relation(fields: [exchangeRateId], references: [id], onDelete: Restrict)
+  reviews        Review[]
+
+  @@index([status, publishedAt])
+  @@index([agentId, updatedAt])
+  @@map("properties")
+}
+
+model Review {
+  id           String         @id @default(uuid()) @db.Uuid
+  decision     ReviewDecision
+  observations String?
+  createdAt    DateTime       @default(now()) @map("created_at") @db.Timestamptz
+  propertyId   String         @map("property_id") @db.Uuid
+  supervisorId String         @map("supervisor_id") @db.Uuid
+  property     Property       @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+  supervisor   User           @relation(fields: [supervisorId], references: [id], onDelete: Restrict)
+
+  @@index([propertyId, createdAt])
+  @@map("reviews")
+}
